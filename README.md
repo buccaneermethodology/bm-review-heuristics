@@ -4,7 +4,7 @@
 
 **审查启发式**是一套可以直接阅读、也能交给 Codex 使用的审查方法。它从一句用户承诺出发，找出最容易漏测的操作顺序，设计一条正常对照，再说明看到什么就能排除疑点。适合审查需求、设计、代码变更、测试方案和运行记录。
 
-[直接读入口](review-heuristics/SKILL.md) · [选择方法](review-heuristics/references/index.md) · [订单案例](review-heuristics/references/examples/q01.md) · [版本](VERSION) · [MIT 许可证](LICENSE)
+**[正式版 v1.0.0](https://github.com/buccaneermethodology/bm-review-heuristics/releases/tag/v1.0.0)** · [直接读入口](review-heuristics/SKILL.md) · [选择方法](review-heuristics/references/index.md) · [订单案例](review-heuristics/references/examples/q01.md) · [MIT 许可证](LICENSE)
 
 ## 先看一次判断
 
@@ -26,7 +26,7 @@
 
 无需安装即可读[多步骤交互](review-heuristics/references/multi-step.md)和[时序关系](review-heuristics/references/timing.md)。一个适合查“通知失败后重试，会不会再给已收到的人发一封”，另一个适合查“旧搜索结果晚到，会不会盖住新结果”。[相邻入口](review-heuristics/references/transfer.md)和[判断证据](review-heuristics/references/review.md)帮助限定结论。
 
-在 Codex 中，可请内置的 `$skill-installer` 从 [GitHub 技能目录](https://github.com/buccaneermethodology/bm-review-heuristics/tree/main/review-heuristics) 安装 `review-heuristics`。安装后重启 Codex，进入任意项目，再用 `$review-heuristics` 加上材料和操作权限发起审查。
+在 Codex 中，可请内置的 `$skill-installer` 从 [v1.0.0 的技能目录](https://github.com/buccaneermethodology/bm-review-heuristics/tree/v1.0.0/review-heuristics) 安装 `review-heuristics`。在下一轮对话中用 `$review-heuristics` 加上材料和操作权限发起审查。若当前客户端的技能列表尚未刷新，重启 Codex 后再试。
 
 > 请用 $review-heuristics 审查这个设计。导入名单时，系统先替换名单，再依次给每人发一封通知。任意一人发送失败，页面都提示整批失败并允许重试。每人最多应收到一封。只做设计审查，不执行发送。
 
@@ -34,14 +34,14 @@
 
 ## 安装与核验
 
-需要固定来源时，可在 macOS 或 Linux 的终端运行下面的命令。它会克隆本仓，记录当前提交，先核对公开文件，再用 Codex 自带的安装器按该提交安装到当前用户的技能目录。需要 Git、Python 3.9 或更高版本，以及已安装的 Codex。安装器遇到同名目录会停止。
+初次安装可在 macOS 或 Linux 终端运行下面的命令。它会克隆固定版本并校验，再用 Codex 自带的安装器按对应提交装到当前用户的技能目录。需要 Git、Python 3.9 或更高版本，以及已安装的 Codex。安装器遇到同名目录会停止。
 
 ```sh
 (
 set -eu
-git clone https://github.com/buccaneermethodology/bm-review-heuristics.git
+git clone --branch v1.0.0 --depth 1 https://github.com/buccaneermethodology/bm-review-heuristics.git
 cd bm-review-heuristics
-python3 -B verify.py
+python3 -B verify.py --expect-tree-sha256 3c7fba15c123202b582edef06edf18b573e2ca668f9cb042b32b56e8b0783970
 revision=$(git rev-parse HEAD)
 home_dir=${CODEX_HOME:-$HOME/.codex}
 python3 -B "$home_dir/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
@@ -54,7 +54,13 @@ python3 -B verify.py --skill-dir "$home_dir/skills/review-heuristics"
 
 [清单](manifest.json)逐个记录技能文件大小与摘要。[核验脚本](verify.py)只使用 Python 标准库，检查文件、目录、引用和订单金额。另有可信的目录摘要时，可加 `--expect-tree-sha256` 和该值。算法见[包身份](review-heuristics/identity.json)。这些检查能发现文件变化，无法替代来源确认或实际审查试验。
 
-更新前先记录正在使用的提交和安装目录，备份旧版，核对新版后再切换。在途任务保留原版本。当前为候选版本，调用约定为 `v1`。
+### 离线安装、升级与回退
+
+1. 从[发行页](https://github.com/buccaneermethodology/bm-review-heuristics/releases/tag/v1.0.0)下载 `bm-review-heuristics-1.0.0.zip`、`manifest.json` 和 `SHA256SUMS`。在同一目录执行 `shasum -a 256 -c SHA256SUMS`，两项都通过后解压到新目录。在解压目录执行 `python3 -B verify.py`。
+2. 只将其中完整的 `review-heuristics/` 放入 `$CODEX_HOME/skills/`，默认是 `~/.codex/skills/`。保留外层的许可与校验材料。安装后用上面的 `--skill-dir` 命令检查安装目录。
+3. 升级时先核验新包。等使用旧版的任务结束，将旧目录完整移到技能搜索范围之外并记下版本，再放入新版，不要混合覆盖。回退时先移走新版，放回保留的旧目录，使用旧版随附的清单和校验脚本检查。
+
+当前[包版本](VERSION)为 `1.0.0`，调用约定为 `v1`。版本固定的任务应核对各自要求的目录摘要。升级全局安装不会自动修改项目的版本锁。
 
 ## 贡献与许可
 

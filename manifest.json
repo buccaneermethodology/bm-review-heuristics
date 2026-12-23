@@ -11,8 +11,8 @@
       "sha256": "675bca3c53021e09465809695007c0bc67e30972b0d67f41f7b578ee41644677"
     },
     "identity.json": {
-      "bytes": 807,
-      "sha256": "11411d93918608b93e0ba3308bc9d40bb704abde5912fa25f6c5c9b06d4e06da"
+      "bytes": 802,
+      "sha256": "1467e37e6200b45a2a77f4ee338c44e5a6885e9cf930676957e15cc8958b829d"
     },
     "references/examples/q01.md": {
       "bytes": 6079,
@@ -41,6 +41,6 @@
   },
   "name": "review-heuristics",
   "tree_algorithm": "sha256-sorted-json-rows-v1",
-  "tree_sha256": "c95975e39ef9e21effcbaed36d71343504d7e72cd182f37b4f56466e68d2952a",
-  "version": "1.0.0-rc.2"
+  "tree_sha256": "3c7fba15c123202b582edef06edf18b573e2ca668f9cb042b32b56e8b0783970",
+  "version": "1.0.0"
 }
