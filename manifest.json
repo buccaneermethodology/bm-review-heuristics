@@ -1,0 +1,46 @@
+{
+  "contract_version": "v1",
+  "entry": "review-heuristics/SKILL.md",
+  "files": {
+    "SKILL.md": {
+      "bytes": 2344,
+      "sha256": "1eba25939debdc323e9e643e48f43497322c6eca36c367c41be39a3573bd0110"
+    },
+    "agents/openai.yaml": {
+      "bytes": 299,
+      "sha256": "675bca3c53021e09465809695007c0bc67e30972b0d67f41f7b578ee41644677"
+    },
+    "identity.json": {
+      "bytes": 807,
+      "sha256": "11411d93918608b93e0ba3308bc9d40bb704abde5912fa25f6c5c9b06d4e06da"
+    },
+    "references/examples/q01.md": {
+      "bytes": 6079,
+      "sha256": "232c5bd07a40d2081eb9f4edbf92153ea44537a938831bda29eb5d28aa0335a0"
+    },
+    "references/index.md": {
+      "bytes": 1584,
+      "sha256": "f7f9bc4848110c83f5ade290726d13e741d3124edd163a94ba6587cb55731f4c"
+    },
+    "references/multi-step.md": {
+      "bytes": 2523,
+      "sha256": "0dc7e7c4e45aca99270acc90cbe374f5e4a2d16a78275a2f18b3a44ddabc2b6f"
+    },
+    "references/review.md": {
+      "bytes": 2660,
+      "sha256": "cb332a6d2987ec797a4e14f337a418ae2ef340c53ba073b99732772b4b4b246e"
+    },
+    "references/timing.md": {
+      "bytes": 3308,
+      "sha256": "3a0d4451ca8efef53cb35fdaea9f081fe43ebc6337b6136b14fdaab8cd4c891c"
+    },
+    "references/transfer.md": {
+      "bytes": 2217,
+      "sha256": "c736a78e81b4c79787a087f5268821292730fbfed304494e793a5c3fd089417b"
+    }
+  },
+  "name": "review-heuristics",
+  "tree_algorithm": "sha256-sorted-json-rows-v1",
+  "tree_sha256": "c95975e39ef9e21effcbaed36d71343504d7e72cd182f37b4f56466e68d2952a",
+  "version": "1.0.0-rc.2"
+}
